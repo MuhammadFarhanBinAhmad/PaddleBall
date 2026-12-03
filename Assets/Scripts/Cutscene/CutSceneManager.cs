@@ -36,6 +36,7 @@ public  class CutSceneManager : MonoBehaviour
     [SerializeField] FadeInCanvasBlackRingEventCutScene _FadeInCanvasBlackRingEventCutScene;
     [SerializeField] FadeInOutScreenEventCutScene _FadeInOutScreenEventCutScene;
     [SerializeField] ZoomInOutCamEvent _zoomInOutEventCutScene;
+    [SerializeField] TextSlideInEffect _textSlideInEffectCutScene;
 
     BaseCutsceneEvent _currentEvent;
     [SerializeField] int _cutSceneIndex;
@@ -48,7 +49,7 @@ public  class CutSceneManager : MonoBehaviour
     public Action _onStartCutScene;
     public Action _onEndBossCutScene;
 
-    int _activeCutsceneEventCount;
+    [SerializeField]int _activeCutsceneEventCount;
 
     BOSSCUTSCENETOPLAY _cutsceneToPlay;
 
@@ -258,6 +259,12 @@ public  class CutSceneManager : MonoBehaviour
             _zoomInOutEventCutScene.OnEventFinished = HandleCutsceneEventFinished;
             _zoomInOutEventCutScene.ExecuteEvent();
         }
+        if ((type & CUTSCENETYPE.TEXT_FLY_IN) != 0)
+        {
+            _textSlideInEffectCutScene.SetUpContent(content);
+            _textSlideInEffectCutScene.OnEventFinished = HandleCutsceneEventFinished;
+            _textSlideInEffectCutScene.ExecuteEvent();
+        }
         if (_activeCutsceneEventCount == 0)
         {
             EventEnded();
@@ -291,6 +298,7 @@ public  class CutSceneManager : MonoBehaviour
         if ((type & CUTSCENETYPE.FADE_IN_CANVAS_RING) != 0) count++;
         if ((type & CUTSCENETYPE.FADE_IN_OUT) != 0) count++;
         if ((type & CUTSCENETYPE.ZOOM_IN_OUT) != 0) count++;
+        if ((type & CUTSCENETYPE.TEXT_FLY_IN) != 0) count++;
 
 
         return count;
@@ -312,6 +320,7 @@ public  class CutSceneManager : MonoBehaviour
         _FadeInCanvasBlackRingEventCutScene?.EndEvent();
         _FadeInOutScreenEventCutScene?.EndEvent();
         _zoomInOutEventCutScene?.EndEvent();
+        _textSlideInEffectCutScene?.EndEvent();
 
         switch (_cutsceneToPlay)
         {
@@ -380,6 +389,7 @@ public  class CutSceneManager : MonoBehaviour
         _FadeInCanvasBlackRingEventCutScene?.EndEvent();
         _FadeInOutScreenEventCutScene?.EndEvent();
         _zoomInOutEventCutScene?.EndEvent();
+        _textSlideInEffectCutScene?.EndEvent();
 
         // Restore player controls.
         _setBoolOnEndCutScene?.Invoke(false);

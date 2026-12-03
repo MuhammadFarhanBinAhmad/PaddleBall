@@ -254,6 +254,7 @@ public class ZoomInOutCamEvent : BaseCutsceneEvent
         }
 
         _zoomRoutine = null;
+        EndEvent();
 
         // Tell CutSceneManager to continue.
         NotifyFinished();
@@ -271,11 +272,5 @@ public class ZoomInOutCamEvent : BaseCutsceneEvent
         }
 
         FinishEvent();
-    }
-
-    private void OnDisable()
-    {
-        if (_isExecuting)
-            EndEvent();
     }
 }

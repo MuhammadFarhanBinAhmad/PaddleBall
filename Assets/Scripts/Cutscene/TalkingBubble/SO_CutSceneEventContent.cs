@@ -6,16 +6,17 @@ public enum CUTSCENETYPE
 {
     NONE = 0,
     TEXT = 1 << 0,
-    ANIMATION = 1 << 1,
-    POPIN = 1 << 2,
-    PARTICLE_EFFECT = 1 << 3,
-    CAMSHAKE = 1 << 4,
-    DESTROY_BOSS = 1 << 5,
-    FADE_IN_CANVAS_RING = 1 << 6,
-    REMOVE_CANVAS_RING = 1 << 7,
-    DELAY = 1 << 8,
-    FADE_IN_OUT = 1 << 9,
-    ZOOM_IN_OUT = 10 << 10,
+    ANIMATION = 1 << 1,//Custome anim clip(buggy af)
+    POPIN = 1 << 2,//Object pop in
+    PARTICLE_EFFECT = 1 << 3,//play particle effects
+    CAMSHAKE = 1 << 4,//Shake cam
+    DESTROY_BOSS = 1 << 5,//Destroy game object(usually a boss object)
+    FADE_IN_CANVAS_RING = 1 << 6,//Create tunnel vision effect
+    REMOVE_CANVAS_RING = 1 << 7,//Remove tunnel vision effect
+    DELAY = 1 << 8,//Delay cutscene
+    FADE_IN_OUT = 1 << 9,//Whole screen fade in/out effect
+    ZOOM_IN_OUT = 1 << 10,//Zoom in to game object
+    TEXT_FLY_IN = 1 <<11//Text fly in
 
 }
 public enum FOCUS_TYPE
@@ -33,12 +34,20 @@ public class SO_CutSceneEventContent : ScriptableObject
 
     public CUTSCENETYPE type;
 
-    [Header("TEXT")]
+    [Header("TEXTINTRO")]
     public string _speakerName;
+    public string _speakerTagLine;
+    [Header("TEXTDIALOUGE")]
     [TextArea(3, 10)]
     public List<string> _dialougeTexts = new();
     public bool _freezeGame;
     public TEXTBOX_TYPE TEXTBOX_TYPE;
+    [Header("TEXTFLYIN")]
+    [SerializeField] FLY_IN_DIRECTION _flyInDirection;
+    [SerializeField] FLY_OUT_DIRECTION _flyOutDirection;
+
+
+
 
     [Header("POINT_OF_FOCUS")]
     public FOCUS_TYPE _focusType;

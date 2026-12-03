@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SO_CutSceneEventContent
   type: 1
   _speakerName: The Former Apprentice
+  _speakerTagLine: 
   _dialougeTexts:
   - I used to be your Master former Apprentice.
-  - I was one of the best if not the best.
-  - I dare say that even though I was just an apprentice, I knew I have surpass the
-    old fool.
-  - You see, I was working on a experiment which the world has never seen.
-  - But just when I was about to reach greatness, the old fool decided to get rid
-    of me.
-  - Probably was afraid that someone as young as me would surpass him.
+  _freezeGame: 0
+  TEXTBOX_TYPE: 0
+  _flyInDirection: 0
+  _flyOutDirection: 0
+  _focusType: 0
   _popInEffectLerp:
     serializedVersion: 2
     m_Curve:
@@ -64,7 +63,25 @@ MonoBehaviour:
   _trauma: 1
   _ringAnim:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
@@ -72,3 +89,12 @@ MonoBehaviour:
   _startAlpha: 0
   _endAlpha: 0
   _timeDelay: 0
+  _FadeAnim:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _Fadetime: 0
+  _startFadeAlpha: 0
+  _endFadeAlpha: 0
