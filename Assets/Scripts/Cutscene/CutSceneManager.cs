@@ -37,6 +37,7 @@ public  class CutSceneManager : MonoBehaviour
     [SerializeField] FadeInOutScreenEventCutScene _FadeInOutScreenEventCutScene;
     [SerializeField] ZoomInOutCamEvent _zoomInOutEventCutScene;
     [SerializeField] TextSlideInEffect _textSlideInEffectCutScene;
+    [SerializeField] CustomAnimationCutsceneEvent _customAnimationCutsceneEvent;
 
     BaseCutsceneEvent _currentEvent;
     [SerializeField] int _cutSceneIndex;
@@ -265,6 +266,12 @@ public  class CutSceneManager : MonoBehaviour
             _textSlideInEffectCutScene.OnEventFinished = HandleCutsceneEventFinished;
             _textSlideInEffectCutScene.ExecuteEvent();
         }
+        if ((type & CUTSCENETYPE.ANIMATION) != 0)
+        {
+            _customAnimationCutsceneEvent.SetUpContent(content);
+            _customAnimationCutsceneEvent.OnEventFinished = HandleCutsceneEventFinished;
+            _customAnimationCutsceneEvent.ExecuteEvent();
+        }
         if (_activeCutsceneEventCount == 0)
         {
             EventEnded();
@@ -321,6 +328,7 @@ public  class CutSceneManager : MonoBehaviour
         _FadeInOutScreenEventCutScene?.EndEvent();
         _zoomInOutEventCutScene?.EndEvent();
         _textSlideInEffectCutScene?.EndEvent();
+        _customAnimationCutsceneEvent?.EndEvent();
 
         switch (_cutsceneToPlay)
         {
@@ -390,6 +398,7 @@ public  class CutSceneManager : MonoBehaviour
         _FadeInOutScreenEventCutScene?.EndEvent();
         _zoomInOutEventCutScene?.EndEvent();
         _textSlideInEffectCutScene?.EndEvent();
+        _customAnimationCutsceneEvent?.EndEvent();
 
         // Restore player controls.
         _setBoolOnEndCutScene?.Invoke(false);

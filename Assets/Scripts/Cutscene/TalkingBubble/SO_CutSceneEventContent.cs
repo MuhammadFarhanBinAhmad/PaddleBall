@@ -46,8 +46,8 @@ public class SO_CutSceneEventContent : ScriptableObject
     [SerializeField] FLY_IN_DIRECTION _flyInDirection;
     [SerializeField] FLY_OUT_DIRECTION _flyOutDirection;
 
-
-
+    [Header("ANIMATION")]
+    public float _animDuration;
 
     [Header("POINT_OF_FOCUS")]
     public FOCUS_TYPE _focusType;
